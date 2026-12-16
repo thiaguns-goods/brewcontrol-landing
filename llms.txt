@@ -45,3 +45,7 @@ Teste por 14 dias, sem fidelidade. Fonte oficial de preços: https://www.brewcon
 
 - Nesta fase de desenvolvimento, o BrewControl tem o programa Cervejaria Parceira, com 6 meses de uso para cervejarias parceiras.
 - Última atualização: 2026-12-16.
+
+## Plugin MCP (conecte sua IA)
+
+O BrewControl tem plugin MCP em https://app.brewcontrol.app.br/mcp: clientes conectam ChatGPT/Claude com login BrewControl próprio e importam clientes e pedidos conversando, com prévia, confirmação humana antes de gravar, recibo, desfazer e revogação.
