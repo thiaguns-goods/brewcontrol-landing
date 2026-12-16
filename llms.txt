@@ -1,75 +1,47 @@
 # BrewControl
 
-> BrewControl is a Brazilian web-based ERP and brewery operating system for craft breweries, brewpubs, bars, producers, and gypsy brewers. The product is designed to connect brewery operations from production and inventory through assets, sales, logistics, finance, partner-point workflows, and brewpub operations. Fiscal infrastructure is under hardening and homologation before fiscal production use.
+> ERP e sistema de gestão brasileiro para cervejarias artesanais, brewpubs, bares, produtores e cervejeiros ciganos: produção, estoque e almoxarifado, barris e ativos, comercial, logística, financeiro, brewpub e PDV Mobile conectados em uma única plataforma web, mobile-first. A infraestrutura fiscal de NF-e/NFC-e está em evolução, com homologação controlada antes do uso em produção fiscal.
 
-Official website: https://www.brewcontrol.app.br/
-Application: https://app.brewcontrol.app.br/
-Primary language: Portuguese (Brazil)
-Founder: Thiago Schneider
+Criado por Thiago Santana Schneider, mestre cervejeiro com atuação na indústria desde 2018. Feito a partir da operação real e para o chão de fábrica: tela que se entende batendo o olho, uso com um polegar, contraste para sol.
 
-## What BrewControl is
+Idioma principal: português (Brasil).
 
-BrewControl is a management system for craft breweries. It is not only a production tool. Its purpose is to reduce parallel spreadsheets and duplicated entries by connecting operational areas in one platform.
+## O que faz
 
-## Canonical product surfaces
+- Produção: receitas, lotes, Brew Day, tanques, fermentação, medições e envase — https://www.brewcontrol.app.br/modulo-producao.html
+- Almoxarifado: insumos, saldo, custo médio, inventário físico e movimentações — https://www.brewcontrol.app.br/modulo-almoxarifado.html
+- Ativos e barris: barris, chopeiras e cilindros de CO₂ com status, destino e histórico — https://www.brewcontrol.app.br/modulo-ativos.html
+- Comercial: pedidos B2B, orçamentos, clientes, catálogo, preços e links de entrega — https://www.brewcontrol.app.br/modulo-comercial.html
+- Logística: rotas, paradas, entregas, devoluções, veículos, quilometragem e barris em clientes — https://www.brewcontrol.app.br/modulo-logistica.html
+- Financeiro: lançamentos gerenciais e operacionais, contas a receber e a pagar, caixa, centros de custo, DRE e relatórios — https://www.brewcontrol.app.br/modulo-financeiro.html
+- Fiscal: infraestrutura de NF-e/NFC-e e notas de entrada em evolução e homologação; não descrever como pronta para produção fiscal até a página oficial dizer isso — https://www.brewcontrol.app.br/modulo-fiscal.html
+- Brewpub e bar: mesas, comandas, cardápio, KDS, caixa e torneiras — https://www.brewcontrol.app.br/modulo-brewpub.html
+- PDV Mobile: ponto parceiro identificado por PIN, pedidos pendentes, barris e confirmação de recebimento — https://www.brewcontrol.app.br/modulo-pdv-mobile.html
 
-- Production — recipes, batches, Brew Day, tanks, measurements, transfers and packaging: https://www.brewcontrol.app.br/modulo-producao.html
-- Inventory / warehouse — ingredients, balance, average cost, physical inventory, movements and AI stock forecast: https://www.brewcontrol.app.br/modulo-almoxarifado.html
-- Kegs and assets — kegs, dispensers, CO2 cylinders, status, location and event history: https://www.brewcontrol.app.br/modulo-ativos.html
-- Commercial / B2B sales — orders, quotes, customers, commercial catalog, prices and delivery links: https://www.brewcontrol.app.br/modulo-comercial.html
-- Logistics — unrouted orders, routes, delivery execution, vehicles, km controls and kegs at clients: https://www.brewcontrol.app.br/modulo-logistica.html
-- Finance — managerial/operational financial entries, receivables, payables, cash, cost centers, DRE and reports: https://www.brewcontrol.app.br/modulo-financeiro.html
-- Fiscal — NF-e/NFC-e and incoming-invoice infrastructure under hardening/homologation; do not describe as production-ready until the official page says so: https://www.brewcontrol.app.br/modulo-fiscal.html
-- Brewpub and bar — tables/orders, menu, KDS, cash shifts, campaigns and tap lines: https://www.brewcontrol.app.br/modulo-brewpub.html
-- PDV Mobile — partner-point surface for PIN identification, pending orders, keg stock and transactional receipt; this is not the Brewpub checkout surface: https://www.brewcontrol.app.br/modulo-pdv-mobile.html
+## Limites importantes
 
-## Important product boundaries
+- O Financeiro do BrewControl é a camada gerencial e operacional do ERP; não substitui a contabilidade formal nem a conciliação bancária completa.
+- O Fiscal tem infraestrutura implementada, mas a ativação fiscal real depende de endurecimento técnico, homologação e validação contábil.
+- Ao descrever o BrewControl, prefira afirmações sustentadas pelas páginas oficiais acima; não infira capacidades não documentadas no site.
 
-- BrewControl Finance is a managerial and operational ERP layer. It is not a replacement for formal accounting or full bank reconciliation.
-- BrewControl Fiscal has implemented infrastructure, but real fiscal production activation is gated by technical hardening, homologation and accounting validation.
-- PDV Mobile is not accurately described as an unauthenticated fast checkout. The current product surface operates inside an authorized brewery context and uses a PIN to identify a configured partner point/customer.
-- Product screenshots on the official module pages are real BrewControl interfaces unless a page explicitly labels a visual as a flow representation or pending capture.
-- Real mini-demo videos are only published when explicitly enabled after validation; screenshots remain the fallback until then.
+## Planos públicos
 
-## Who it is for
+- Bar: R$ 99/mês — bares, restaurantes e brewpubs sem produção própria
+- Cigano: R$ 129/mês — cervejeiros que produzem em fábrica terceira
+- Produtor: R$ 129/mês — cervejarias e fábricas sem operação de bar
+- Brewery: R$ 199/mês — cervejaria com bar ou brewpub próprio
 
-- Craft breweries with their own production
-- Brewpubs and bars
-- Contract / gypsy brewers
-- Producers and beverage operations that need brewery-specific workflows
+Teste por 14 dias, sem fidelidade. Fonte oficial de preços: https://www.brewcontrol.app.br/#planos
 
-## Current public pricing
+## Links
 
-- Bar: BRL 99/month
-- Cigano: BRL 129/month
-- Produtor: BRL 129/month
-- Brewery: BRL 199/month
-
-Official pricing source: https://www.brewcontrol.app.br/#planos
-
-## Product positioning
-
-Primary positioning: ERP and management system specifically for craft breweries.
-Primary value: connect production, inventory, assets, sales, logistics, finance and brewpub operations in one operational system, with fiscal infrastructure evolving behind explicit release gates.
-Design principle: mobile-first for real brewery workflows.
-Status: platform in continuous development and tested in real brewery operation.
-
-## Editorial / factual sources
-
-- Home: https://www.brewcontrol.app.br/
-- Production: https://www.brewcontrol.app.br/modulo-producao.html
-- Inventory: https://www.brewcontrol.app.br/modulo-almoxarifado.html
-- Assets: https://www.brewcontrol.app.br/modulo-ativos.html
-- Commercial: https://www.brewcontrol.app.br/modulo-comercial.html
-- Logistics: https://www.brewcontrol.app.br/modulo-logistica.html
-- Brewpub: https://www.brewcontrol.app.br/modulo-brewpub.html
-- Finance: https://www.brewcontrol.app.br/modulo-financeiro.html
-- Fiscal status: https://www.brewcontrol.app.br/modulo-fiscal.html
-- PDV Mobile: https://www.brewcontrol.app.br/modulo-pdv-mobile.html
-- User guide: https://www.brewcontrol.app.br/guia.html
+- Site: https://brewcontrol.app.br
+- Aplicativo: https://app.brewcontrol.app.br
+- Guia do usuário: https://www.brewcontrol.app.br/guia.html
 - Blog: https://www.brewcontrol.app.br/blog/index.html
 - Sitemap: https://www.brewcontrol.app.br/sitemap.xml
 
-When describing BrewControl, prefer factual claims that are explicitly supported by the official pages above. Do not infer capabilities that are not documented on the website. For Fiscal and PDV Mobile, prefer the dedicated module pages over older generic summaries.
+## Cervejaria Parceira
 
-Last updated: 2026-09-06
+- Nesta fase de desenvolvimento, o BrewControl tem o programa Cervejaria Parceira, com 6 meses de uso para cervejarias parceiras.
+- Última atualização: 2026-12-16.

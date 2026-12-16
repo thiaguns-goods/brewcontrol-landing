@@ -22,11 +22,11 @@
 <h2>O problema começa quando o saldo é editado, não explicado</h2>
 <p>Um número como “120 kg de malte” diz quanto deveria existir, mas não explica como chegou ali. Quando aparece uma diferença física, a investigação vira uma sequência de perguntas: qual lote consumiu? houve ajuste? alguma sobra voltou? alguém corrigiu a célula?</p>
 <p>Uma abordagem mais rastreável é registrar <strong>movimentações com origem</strong>. O saldo passa a ser consequência do histórico, e não um campo isolado que precisa permanecer correto por disciplina.</p>
-<figure><img src="../screenshots/almoxarifado.png" loading="lazy" alt="Tela real de almoxarifado do BrewControl com visão de insumos"><figcaption>O objetivo é que o saldo reflita movimentações registradas no fluxo, com contexto de origem.</figcaption></figure>
+<figure><img src="../screenshots/almoxarifado-2026.svg" loading="lazy" alt="Tela real de almoxarifado do BrewControl com visão de insumos"><figcaption>O objetivo é que o saldo reflita movimentações registradas no fluxo, com contexto de origem.</figcaption></figure>
 <h2>Os dois tipos de estoque que mais confundem a operação</h2>
 <h3>Insumos consumíveis</h3><p>Malte, lúpulo, levedura, embalagem e outros materiais diminuem. O desafio é ligar o consumo ao momento real em que ele ocorreu e registrar ajustes quando a realidade divergir do planejado.</p>
 <h3>Ativos que circulam</h3><p>Barris, chopeiras e cilindros não “acabam” do mesmo jeito. Eles mudam de localização e estado. Por isso contar unidades é insuficiente: é preciso saber se o ativo está livre, reservado, em rota, no cliente, retornando ou em manutenção.</p>
-<figure><img src="../screenshots/ativos-barris.png" loading="lazy" alt="Tela real de Ativos e Barris do BrewControl"><figcaption>Barris exigem rastreabilidade de estado e localização, não apenas contagem.</figcaption></figure>
+<figure><img src="../screenshots/ativos-barris-2026.svg" loading="lazy" alt="Tela real de Ativos e Barris do BrewControl"><figcaption>Barris exigem rastreabilidade de estado e localização, não apenas contagem.</figcaption></figure>
 <h2>Por que atualizar a planilha com mais disciplina tem limite</h2>
 <p>Disciplina melhora qualquer processo, mas não elimina o problema estrutural de redigitar fatos. Toda vez que uma brassagem acontece e alguém precisa lançar o consumo manualmente depois, existe uma dependência. Toda vez que um barril é entregue e outra pessoa precisa atualizar uma lista, existe outra.</p>
 <div class="callout"><b>Princípio útil</b><p>Quando possível, o dado deve nascer no evento que representa a realidade: produção gera consumo, entrega muda o contexto do barril, retorno atualiza o ativo, inventário registra uma correção explícita.</p></div>
