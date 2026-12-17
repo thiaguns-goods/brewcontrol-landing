@@ -1,6 +1,6 @@
 # BrewControl
 
-> ERP e sistema de gestão brasileiro para cervejarias artesanais, brewpubs, bares, produtores e cervejeiros ciganos: produção, estoque e almoxarifado, barris e ativos, comercial, logística, financeiro, brewpub e PDV Mobile conectados em uma única plataforma web, mobile-first. A infraestrutura fiscal de NF-e/NFC-e está em evolução, com homologação controlada antes do uso em produção fiscal.
+> ERP e sistema de gestão brasileiro para cervejarias artesanais, brewpubs, bares, produtores e cervejeiros ciganos: produção, estoque e almoxarifado, barris e ativos, comercial, logística, financeiro, brewpub e PDV Mobile conectados em uma única plataforma web, mobile-first. O módulo Fiscal já emitiu NF-e de ponta a ponta em homologação da SEFAZ (configuração com trava de teste, emissão a partir do pedido entregue, autorização, DANFE/XML, cancelamento e robô de notas de entrada); a emissão em produção e a NFC-e ainda não estão liberadas.
 
 Criado por Thiago Santana Schneider, mestre cervejeiro com atuação na indústria desde 2018. Feito a partir da operação real e para o chão de fábrica: tela que se entende batendo o olho, uso com um polegar, contraste para sol.
 
@@ -14,14 +14,14 @@ Idioma principal: português (Brasil).
 - Comercial: pedidos B2B, orçamentos, clientes, catálogo, preços e links de entrega — https://www.brewcontrol.app.br/modulo-comercial.html
 - Logística: rotas, paradas, entregas, devoluções, veículos, quilometragem e barris em clientes — https://www.brewcontrol.app.br/modulo-logistica.html
 - Financeiro: lançamentos gerenciais e operacionais, contas a receber e a pagar, caixa, centros de custo, DRE e relatórios — https://www.brewcontrol.app.br/modulo-financeiro.html
-- Fiscal: infraestrutura de NF-e/NFC-e e notas de entrada em evolução e homologação; não descrever como pronta para produção fiscal até a página oficial dizer isso — https://www.brewcontrol.app.br/modulo-fiscal.html
+- Fiscal: NF-e provada em homologação (emissão, autorização, DANFE/XML, cancelamento), robô de notas de entrada automático 1x/dia + consulta manual e manifestação manual; produção fiscal e NFC-e ainda não liberadas — não descrever como pronta para produção até a página oficial dizer isso — https://www.brewcontrol.app.br/modulo-fiscal.html
 - Brewpub e bar: mesas, comandas, cardápio, KDS, caixa e torneiras — https://www.brewcontrol.app.br/modulo-brewpub.html
 - PDV Mobile: ponto parceiro identificado por PIN, pedidos pendentes, barris e confirmação de recebimento — https://www.brewcontrol.app.br/modulo-pdv-mobile.html
 
 ## Limites importantes
 
 - O Financeiro do BrewControl é a camada gerencial e operacional do ERP; não substitui a contabilidade formal nem a conciliação bancária completa.
-- O Fiscal tem infraestrutura implementada, mas a ativação fiscal real depende de endurecimento técnico, homologação e validação contábil.
+- O Fiscal provou NF-e em homologação em 17/12/2026; a ativação em produção depende de validação contábil e decisão de liberação. NFC-e depende de CSC e os campos IBS/CBS da reforma ainda não entram na emissão.
 - Ao descrever o BrewControl, prefira afirmações sustentadas pelas páginas oficiais acima; não infira capacidades não documentadas no site.
 
 ## Planos públicos
@@ -44,7 +44,7 @@ Teste por 14 dias, sem fidelidade. Fonte oficial de preços: https://www.brewcon
 ## Cervejaria Parceira
 
 - Nesta fase de desenvolvimento, o BrewControl tem o programa Cervejaria Parceira, com 6 meses de uso para cervejarias parceiras.
-- Última atualização: 2026-12-16.
+- Última atualização: 2026-12-17.
 
 ## Plugin MCP (conecte sua IA)
 

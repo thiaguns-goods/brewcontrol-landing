@@ -524,9 +524,46 @@ a:hover { text-decoration: underline; }
 <h3>Retenção de 18 meses: o dossiê do lote mostra "Guardar até" (vencimento + 18 meses). O histórico é imutável — nada é apagado.</h3>
 <h3>Descrição regulatória: o catálogo de venda online passa a mostrar sempre uma descrição da cerveja (a sua própria ou uma padrão, com estilo, teor alcoólico e avisos legais).</h3>
 
-<h2>17.2 Emissão de Nota — Assistente Fiscal</h2>
-<p>Em Fiscal → "Configurar Emissão", a própria cervejaria configura a emissão passo a passo: dados da empresa, certificado A1 (guardado criptografado), token da Focus, CSC da SEFAZ e códigos fiscais. Há um botão para testar a conexão antes de ativar.</p>
-<h3>NFC-e automática ao fechar: em Admin → Configurações PDV, ative para o sistema emitir a nota assim que a comanda for fechada.</h3>
+<h2>Fiscal — NF-e e notas de entrada (provado em homologação)</h2>
+<p><strong>Estado em 17/12/2026:</strong> a NF-e foi provada de ponta a ponta no ambiente de homologação (teste) da SEFAZ, via provedor fiscal Focus NFe: configuração com trava de teste, emissão a partir do pedido entregue, autorização com chave e protocolo, DANFE, XML, cancelamento com justificativa, robô de notas de entrada e consulta manual. <strong>A emissão em produção ainda não está liberada</strong>, a <strong>NFC-e ainda não foi provada</strong> (depende do CSC da SEFAZ) e os <strong>campos IBS/CBS da reforma tributária ainda não entram na emissão</strong>. Nota de homologação não tem valor fiscal, não gera imposto e não entra na apuração.</p>
+<h3>Antes de começar: o que você precisa</h3>
+<p>• Empresa com CNPJ e inscrição estadual habilitada na SEFAZ do estado.</p>
+<p>• Certificado digital <strong>A1</strong> da empresa, cadastrado <strong>direto no painel do provedor fiscal (Focus NFe)</strong> por quem responde pela empresa. O BrewControl <strong>não pede nem guarda</strong> o arquivo do certificado nem a senha dele — nunca envie certificado ou senha por WhatsApp, e-mail ou chat.</p>
+<p>• Conta no provedor fiscal com a empresa cadastrada. O provedor devolve um <strong>token</strong> por empresa e por ambiente: token de homologação é diferente do token de produção.</p>
+<p>• Códigos fiscais dos produtos (NCM, CFOP, CST/CSOSN) conferidos com o contador. O BrewControl não inventa classificação fiscal.</p>
+<h3>Configurar a emissão (Fiscal → Configurar Emissão)</h3>
+<p>1. <strong>Ambiente:</strong> comece sempre em <strong>Teste (homologação)</strong>.</p>
+<p>2. <strong>Trava de teste ligada:</strong> com ela ligada, o sistema recusa salvar ambiente de produção e qualquer emissão fora de homologação. Só desligue quando a produção for liberada de verdade, com o contador.</p>
+<p>3. <strong>Série separada para teste:</strong> use uma série exclusiva de homologação (ex.: 800), diferente da série real da empresa, para nunca misturar numeração. Série começando com 900 é recusada pelo provedor.</p>
+<p>4. <strong>Token:</strong> copie o token de homologação no painel do provedor e cole <strong>direto no campo do BrewControl</strong>. Token não passa por chat nem WhatsApp, fica guardado criptografado e nunca é exibido de volta — para testar a conexão não precisa colar de novo.</p>
+<p>5. Confira os dados do emitente (CNPJ, inscrição estadual, endereço completo, código IBGE do município) e os códigos fiscais da cerveja com o contador.</p>
+<p>6. Clique em <strong>Testar conexão</strong>: a resposta diz se token e empresa foram reconhecidos no ambiente certo.</p>
+<p>7. Ligue <strong>Emissão ativa</strong> e salve. Salvar com a emissão ativa também habilita o módulo Fiscal da cervejaria.</p>
+<p>Se faltar algum dado, a tela diz exatamente qual campo preencher antes de chamar o provedor — corrija em Fiscal → Configurar Emissão e tente de novo.</p>
+<h3>Emitir a NF-e a partir do pedido</h3>
+<p>1. O cliente precisa de CNPJ/CPF e <strong>endereço completo</strong> (logradouro, número, bairro, município, UF e CEP). Se faltar algo, a emissão barra dizendo o que falta e onde corrigir.</p>
+<p>2. Avance o pedido até <strong>Entregue</strong> (pagamento pendente pode).</p>
+<p>3. No detalhe do pedido, card <strong>Nota Fiscal (NF-e)</strong> → <strong>Emitir NF-e (teste)</strong> em homologação. Confira cliente e valor, escolha a forma de pagamento e confirme.</p>
+<p>4. Em homologação, o nome do destinatário sai automaticamente como aviso de homologação sem valor fiscal e o DANFE vem marcado — é assim que a SEFAZ exige no ambiente de teste.</p>
+<p>5. A tela só diz <strong>autorizada</strong> quando a SEFAZ confirma, com número, chave e protocolo. Se ficar <strong>em processamento</strong>, acompanhe em Fiscal → Documentos emitidos; se for <strong>rejeitada</strong>, o motivo aparece em linguagem clara, campo a campo.</p>
+<p>Não emita de novo por cima de nota em processamento ou autorizada: o card do pedido mostra o estado da nota existente.</p>
+<h3>Documentos emitidos, DANFE, XML e cancelamento</h3>
+<p>Em <strong>Fiscal → Documentos emitidos</strong> cada nota mostra o estado real e as ações cabíveis:</p>
+<p>• <strong>Consultar status</strong> — pergunta de novo ao provedor/SEFAZ e atualiza número, chave e protocolo.</p>
+<p>• <strong>DANFE</strong> e <strong>XML</strong> — abrem o documento autorizado.</p>
+<p>• <strong>Cancelar nota</strong> — pede a justificativa (15 a 255 caracteres) num modal da própria página. A nota só vira <strong>cancelada</strong> depois da confirmação da SEFAZ, dentro do prazo legal. Cancelar não tem volta.</p>
+<h3>Notas de entrada e o robô das 7h</h3>
+<p>• <strong>Robô automático:</strong> todo dia às <strong>07:00</strong> (horário de Brasília) o BrewControl consulta no provedor as NF-e emitidas contra o CNPJ da cervejaria. A tela <strong>Fiscal → Notas de entrada</strong> mostra a última rodada e o resultado. O robô pode ser desligado na configuração fiscal.</p>
+<p>• <strong>Consulta manual:</strong> botão <strong>Consultar SEFAZ</strong> na mesma tela, quando você quiser conferir na hora.</p>
+<p>• <strong>Manifestação é sempre manual:</strong> ciência, confirmação, desconhecimento e operação não realizada são feitas por pessoa autorizada (admin/financeiro), com confirmação na tela explicando a consequência. O robô <strong>nunca</strong> manifesta sozinho — nem ciência.</p>
+<p>• Para o robô enxergar as notas, o <strong>recebimento de NF-e</strong> precisa estar ligado na empresa, no painel do provedor fiscal.</p>
+<h3>Arquivar pedido não apaga nota</h3>
+<p>Arquivar pedido ou cliente é só organização de tela: sai das listas padrão, pode ser restaurado, e <strong>não apaga nem altera</strong> documento fiscal, XML, DANFE, financeiro ou histórico com obrigação de guarda. A nota continua em Fiscal → Documentos emitidos.</p>
+<p>Cancelar pedido também não cancela nota: se houver NF-e autorizada vinculada, o sistema barra o cancelamento do pedido e orienta cancelar a nota primeiro em Fiscal → Documentos emitidos, dentro do prazo legal — para nunca deixar nota autorizada órfã.</p>
+<h3>O que ainda não está liberado</h3>
+<p>• <strong>Emissão em produção</strong> (nota real): depende de validação contábil e decisão explícita de liberação. Até lá, trava de teste ligada.</p>
+<p>• <strong>NFC-e</strong> (cupom do brewpub/PDV): depende do CSC de homologação da SEFAZ e de prova própria.</p>
+<p>• <strong>IBS/CBS da reforma tributária</strong> na emissão: em preparação; o Simulador RTC é só prévia informativa e não é documento fiscal.</p>
 
 <h2>17.3 Brewpub — Impressão térmica e dicas de venda</h2>
 <h3>Impressão térmica: instale o QZ Tray na máquina do balcão, cadastre a impressora em Admin → Impressoras (USB ou rede) e vincule cada item do cardápio à cozinha ou ao bar. Os acentos saem corretos e o papel é cortado automaticamente.</h3>
