@@ -31,7 +31,7 @@ Idioma principal: português (Brasil).
 - Produtor: R$ 129/mês — cervejarias e fábricas sem operação de bar
 - Brewery: R$ 199/mês — cervejaria com bar ou brewpub próprio
 
-Teste por 14 dias, sem fidelidade. Fonte oficial de preços: https://www.brewcontrol.app.br/#planos
+Contratação combinada com a equipe, sem cadastro self-service. Fonte oficial de preços: https://www.brewcontrol.app.br/#planos
 
 ## Links
 
@@ -43,8 +43,10 @@ Teste por 14 dias, sem fidelidade. Fonte oficial de preços: https://www.brewcon
 
 ## Cervejaria Parceira
 
-- Nesta fase de desenvolvimento, o BrewControl tem o programa Cervejaria Parceira, com 6 meses de uso para cervejarias parceiras.
-- Última atualização: 2026-12-17.
+- As primeiras 5 Cervejarias Parceiras usam o BrewControl por 6 meses grátis, sem cartão cadastrado, em troca de feedback.
+- Depois dos 6 meses, são R$ 129/mês (plano Produtor) somente se a cervejaria confirmar. Sem confirmação, nenhuma cobrança automática acontece.
+- Pode cancelar quando quiser e levar/exportar os dados.
+- Última atualização: 2026-12-24.
 
 ## Plugin MCP (conecte sua IA)
 
