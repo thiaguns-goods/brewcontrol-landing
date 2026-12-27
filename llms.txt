@@ -1,53 +1,48 @@
 # BrewControl
 
-> ERP e sistema de gestão brasileiro para cervejarias artesanais, brewpubs, bares, produtores e cervejeiros ciganos: produção, estoque e almoxarifado, barris e ativos, comercial, logística, financeiro, brewpub e PDV Mobile conectados em uma única plataforma web, mobile-first. O módulo Fiscal já emitiu NF-e de ponta a ponta em homologação da SEFAZ (configuração com trava de teste, emissão a partir do pedido entregue, autorização, DANFE/XML, cancelamento e robô de notas de entrada); a emissão em produção e a NFC-e ainda não estão liberadas.
+> ERP e sistema de gestão brasileiro para cervejarias artesanais, brewpubs, bares, produtores e cervejeiros ciganos: produção, estoque e almoxarifado, barris e ativos, comercial, logística, financeiro, documentos por setor e bar (PDV/comandas OU Monitor de Torneiras) conectados numa plataforma web instalável, mobile-first, tema claro e escuro. NF-e provada em homologação; emissão fiscal em produção e NFC-e ainda não liberadas.
 
 Criado por Thiago Santana Schneider, mestre cervejeiro com atuação na indústria desde 2018. Feito a partir da operação real e para o chão de fábrica: tela que se entende batendo o olho, uso com um polegar, contraste para sol.
-
 Idioma principal: português (Brasil).
+Última atualização: 2026-12-27.
 
 ## O que faz
+- Produção: receitas e estilos com cor EBC/SRM, lotes, Brew Day, adega e tanques com card de volume/alerta com motivo (mesma fonte no card, contador e detalhe), capacidade útil nominal +20% configurável, registro operacional em categorias, envase e qualidade — https://www.brewcontrol.app.br/modulo-producao.html
+- Almoxarifado: insumos, saldo, custo, inventário, movimentações e validade de levedura com alerta — https://www.brewcontrol.app.br/modulo-almoxarifado.html
+- Ativos e barris: barris, chopeiras e cilindros por modelo, cadastro de barris em lote, status/destino/histórico, higienização e CIP guiado; barril vazio é 0% ou volume real — https://www.brewcontrol.app.br/modulo-ativos.html
+- Comercial: clientes, catálogo e preços juntos, fluxo único de pedido, orçamentos e links, preços por canal, arquivar cliente sem apagar histórico; venda do mês é a entregue no mês — https://www.brewcontrol.app.br/modulo-comercial.html
+- Logística: rotas, paradas, entregas, devoluções e barris em clientes — https://www.brewcontrol.app.br/modulo-logistica.html
+- Financeiro: receber/pagar, caixa, centros de custo, DRE e relatórios gerenciais — https://www.brewcontrol.app.br/modulo-financeiro.html
+- Documentos: Central por setores com acesso por papel; documento automático congelado ao finalizar brassagem, envase ou rota, com nova versão sem apagar a anterior — https://www.brewcontrol.app.br/guia.html
+- Bar: a cervejaria escolhe PDV/comandas OU Monitor de Torneiras em Configurações › Modo do bar (só Admin); o menu mostra só o modo escolhido — https://www.brewcontrol.app.br/modulo-brewpub.html
+- Fiscal: NF-e provada em homologação (emissão do pedido entregue, DANFE/XML, cancelamento, robô de notas de entrada, manifestação manual); produção fiscal, NFC-e e IBS/CBS ainda não liberados — https://www.brewcontrol.app.br/modulo-fiscal.html
+- PDV Mobile: ponto parceiro por PIN, pedidos pendentes, barris e confirmação de recebimento — https://www.brewcontrol.app.br/modulo-pdv-mobile.html
 
-- Produção: receitas, lotes, Brew Day, tanques, fermentação, medições e envase — https://www.brewcontrol.app.br/modulo-producao.html
-- Almoxarifado: insumos, saldo, custo médio, inventário físico e movimentações — https://www.brewcontrol.app.br/modulo-almoxarifado.html
-- Ativos e barris: barris, chopeiras e cilindros de CO₂ com status, destino e histórico — https://www.brewcontrol.app.br/modulo-ativos.html
-- Comercial: pedidos B2B, orçamentos, clientes, catálogo, preços e links de entrega — https://www.brewcontrol.app.br/modulo-comercial.html
-- Logística: rotas, paradas, entregas, devoluções, veículos, quilometragem e barris em clientes — https://www.brewcontrol.app.br/modulo-logistica.html
-- Financeiro: lançamentos gerenciais e operacionais, contas a receber e a pagar, caixa, centros de custo, DRE e relatórios — https://www.brewcontrol.app.br/modulo-financeiro.html
-- Fiscal: NF-e provada em homologação (emissão, autorização, DANFE/XML, cancelamento), robô de notas de entrada automático 1x/dia + consulta manual e manifestação manual; produção fiscal e NFC-e ainda não liberadas — não descrever como pronta para produção até a página oficial dizer isso — https://www.brewcontrol.app.br/modulo-fiscal.html
-- Brewpub e bar: mesas, comandas, cardápio, KDS, caixa e torneiras — https://www.brewcontrol.app.br/modulo-brewpub.html
-- PDV Mobile: ponto parceiro identificado por PIN, pedidos pendentes, barris e confirmação de recebimento — https://www.brewcontrol.app.br/modulo-pdv-mobile.html
+## IA
+- IA interna: ajuda em tarefas operacionais dentro do acesso da função de cada pessoa, com prévia, confirmação humana, recibo e desfazer; nunca grava sozinha; fiscal fora. Quem paga é a cervejaria, com a chave dela, escolhendo o provedor.
+- Plugin MCP em https://app.brewcontrol.app.br/mcp, para IAs que suportem MCP remoto com OAuth: o cliente conecta com login BrewControl próprio, importa clientes e pedidos conversando com prévia e confirmação antes de gravar, recibo, desfazer e revogação; consultas respeitam o papel e escrita fora do permitido é negada. Não afirmar compatibilidade com IA que não suporte MCP remoto+OAuth.
 
 ## Limites importantes
-
-- O Financeiro do BrewControl é a camada gerencial e operacional do ERP; não substitui a contabilidade formal nem a conciliação bancária completa.
-- O Fiscal provou NF-e em homologação em 17/12/2026; a ativação em produção depende de validação contábil e decisão de liberação. NFC-e depende de CSC e os campos IBS/CBS da reforma ainda não entram na emissão.
-- Ao descrever o BrewControl, prefira afirmações sustentadas pelas páginas oficiais acima; não infira capacidades não documentadas no site.
+- Financeiro é camada gerencial/operacional; não substitui contabilidade formal nem conciliação bancária completa.
+- Fiscal em produção e NFC-e não liberados; não descrever como prontos até a página oficial dizer isso.
+- Cliente novo não cria conta sozinho; entrada combinada com a equipe, sem cadastro self-service.
+- Não inferir capacidades não documentadas nas páginas oficiais.
 
 ## Planos públicos
-
 - Bar: R$ 99/mês — bares, restaurantes e brewpubs sem produção própria
 - Cigano: R$ 129/mês — cervejeiros que produzem em fábrica terceira
 - Produtor: R$ 129/mês — cervejarias e fábricas sem operação de bar
 - Brewery: R$ 199/mês — cervejaria com bar ou brewpub próprio
+Fonte oficial: https://www.brewcontrol.app.br/#planos
 
-Contratação combinada com a equipe, sem cadastro self-service. Fonte oficial de preços: https://www.brewcontrol.app.br/#planos
+## Cervejaria Parceira
+- Primeiras 5: 6 meses grátis, sem cartão cadastrado, em troca de feedback.
+- Depois: R$ 129/mês (Produtor) somente se confirmar; sem confirmação, sem cobrança automática.
+- Pode cancelar quando quiser e levar/exportar os dados.
 
 ## Links
-
 - Site: https://brewcontrol.app.br
 - Aplicativo: https://app.brewcontrol.app.br
 - Guia do usuário: https://www.brewcontrol.app.br/guia.html
 - Blog: https://www.brewcontrol.app.br/blog/index.html
 - Sitemap: https://www.brewcontrol.app.br/sitemap.xml
-
-## Cervejaria Parceira
-
-- As primeiras 5 Cervejarias Parceiras usam o BrewControl por 6 meses grátis, sem cartão cadastrado, em troca de feedback.
-- Depois dos 6 meses, são R$ 129/mês (plano Produtor) somente se a cervejaria confirmar. Sem confirmação, nenhuma cobrança automática acontece.
-- Pode cancelar quando quiser e levar/exportar os dados.
-- Última atualização: 2026-12-24.
-
-## Plugin MCP (conecte sua IA)
-
-O BrewControl tem plugin MCP em https://app.brewcontrol.app.br/mcp: clientes conectam ChatGPT/Claude com login BrewControl próprio e importam clientes e pedidos conversando, com prévia, confirmação humana antes de gravar, recibo, desfazer e revogação.
